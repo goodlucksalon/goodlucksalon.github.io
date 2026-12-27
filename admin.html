@@ -1,1 +1,290 @@
 
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Good Luck The Salon</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon">GL</div>
+        <div class="brand-text">
+          <div class="brand-title">Good Luck Admin</div>
+          <span>કલ્પેશભાઈ નાઈ • કંટ્રોલ પેનલ</span>
+        </div>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">હોમ</a></li>
+        <li><a href="services.html">સર્વિસ & ભાવ</a></li>
+        <li><a href="gallery.html">ફોટા & વિડીયો</a></li>
+        <li><a href="contact.html">કોન્ટેક્ટ</a></li>
+        <li><a href="admin.html" class="active">એડમિન</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- PIN Lock Screen -->
+      <div id="pinGate" class="card" style="max-width:420px;margin:40px auto;text-align:center;">
+        <div class="logo-icon" style="margin:0 auto 14px;">🔒</div>
+        <h2 style="color:var(--gold);margin-bottom:8px;">એડમિન લોગિન</h2>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:18px;">
+          ભાવ બદલવા, ફોટો ઉમેરવા અને કસ્ટમર રિમાઇન્ડર માટે PIN દાખલ કરો. (ડિફોલ્ટ PIN: <strong>1234</strong>)
+        </p>
+        <input type="password" id="pinInput" class="form-control" placeholder="PIN દાખલ કરો" style="text-align:center;margin-bottom:14px;" />
+        <button class="btn btn-gold" style="width:100%;" onclick="unlockAdmin()">અનલોક કરો</button>
+        <p id="pinError" style="color:var(--danger);font-size:0.85rem;margin-top:10px;display:none;">❌ ખોટો PIN! ફરી પ્રયાસ કરો.</p>
+      </div>
+
+      <!-- Admin Dashboard (Hidden until unlocked) -->
+      <div id="adminPanel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:28px;">
+          <div>
+            <h1 style="color:var(--gold);font-size:1.8rem;">એડમિન કંટ્રોલ પેનલ</h1>
+            <p style="color:var(--text-muted);font-size:0.9rem;">અહીંથી કરેલા ફેરફાર તરત વેબસાઈટ પર દેખાશે.</p>
+          </div>
+          <a href="index.html" class="btn btn-outline btn-sm">← વેબસાઈટ જુઓ</a>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:26px;">
+          <!-- 1. Add / Update Service Price -->
+          <div class="card">
+            <h3 style="color:var(--gold);margin-bottom:12px;">✂️ નવી સર્વિસ ઉમેરો</h3>
+            <form id="addServiceForm">
+              <div class="form-group">
+                <label>સર્વિસનું નામ</label>
+                <input type="text" id="srvName" class="form-control" placeholder="દા.ત. ફેડ હેરકટ" required />
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="form-group">
+                  <label>કેટેગરી</label>
+                  <select id="srvCat" class="form-control">
+                    <option value="Haircut">Haircut</option>
+                    <option value="Beard">Beard</option>
+                    <option value="Combo">Combo</option>
+                    <option value="Massage">Massage</option>
+                    <option value="Facial">Facial</option>
+                    <option value="Hair Colour">Hair Colour</option>
+                    <option value="Hair Spa">Hair Spa</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>ભાવ (₹)</label>
+                  <input type="number" id="srvPrice" class="form-control" placeholder="100" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>ટૂંકી માહિતી</label>
+                <input type="text" id="srvDesc" class="form-control" placeholder="દા.ત. લેટેસ્ટ સ્ટાઇલ અને ફિનિશિંગ" />
+              </div>
+              <button type="submit" class="btn btn-gold btn-sm">+ સર્વિસ ઉમેરો</button>
+            </form>
+          </div>
+
+          <!-- 2. Add Photo to Gallery -->
+          <div class="card">
+            <h3 style="color:var(--gold);margin-bottom:12px;">📸 ગેલેરીમાં નવો ફોટો ઉમેરો</h3>
+            <form id="addPhotoForm">
+              <div class="form-group">
+                <label>ફોટાનું ટાઇટલ</label>
+                <input type="text" id="photoTitle" class="form-control" placeholder="દા.ત. નવો ફેડ કટ લુક" required />
+              </div>
+              <div class="form-group">
+                <label>ફોટો લિંક (Image URL)</label>
+                <input type="url" id="photoUrl" class="form-control" placeholder="https://..." required />
+              </div>
+              <button type="submit" class="btn btn-gold btn-sm">+ ફોટો ઉમેરો</button>
+            </form>
+
+            <hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:20px 0;" />
+
+            <h3 style="color:var(--gold);margin-bottom:12px;">🔥 નવી ઓફર ઉમેરો</h3>
+            <form id="addOfferForm">
+              <div class="grid-2" style="gap:12px;">
+                <input type="text" id="offerTitle" class="form-control" placeholder="ઓફરનું નામ" required />
+                <input type="text" id="offerPrice" class="form-control" placeholder="₹199" required />
+              </div>
+              <input type="text" id="offerDesc" class="form-control" placeholder="ઓફરની વિગત (દા.ત. હેરકટ + દાઢી)" style="margin:10px 0;" required />
+              <button type="submit" class="btn btn-outline btn-sm">+ ઓફર ઉમેરો</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 3. Edit Existing Service Prices -->
+        <div class="card" style="margin-bottom:26px;">
+          <h3 style="color:var(--gold);margin-bottom:14px;">💰 ચાલુ સર્વિસના ભાવ બદલો (₹80 → ₹100)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>સર્વિસ</th>
+                  <th>કેટેગરી</th>
+                  <th>ભાવ (₹)</th>
+                  <th>એક્શન</th>
+                </tr>
+              </thead>
+              <tbody id="adminServicesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Customer List & 25-30 Day WhatsApp Reminder -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <h3 style="color:var(--gold);">📲 ગ્રાહક લિસ્ટ & 25-30 દિવસ WhatsApp રિમાઇન્ડર</h3>
+            <button class="btn btn-outline btn-sm" onclick="exportCustomersCSV()">⬇️ CSV ડાઉનલોડ</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>નામ</th>
+                  <th>મોબાઈલ</th>
+                  <th>છેલ્લી સર્વિસ</th>
+                  <th>દિવસ</th>
+                  <th>WhatsApp મેસેજ</th>
+                </tr>
+              </thead>
+              <tbody id="adminCustomersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    function unlockAdmin() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin === SALON_INFO.adminPin) {
+        document.getElementById("pinGate").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        renderAdminServices();
+        renderAdminCustomers();
+      } else {
+        document.getElementById("pinError").style.display = "block";
+      }
+    }
+
+    function renderAdminServices() {
+      const list = getStore("gl_services", DEFAULT_SERVICES);
+      document.getElementById("adminServicesBody").innerHTML = list.map((s, idx) => `
+        <tr>
+          <td>${s.name}</td>
+          <td>${s.category}</td>
+          <td><input type="number" id="price_${idx}" value="${s.price}" class="form-control" style="width:95px;padding:6px 10px;" /></td>
+          <td style="display:flex;gap:6px;">
+            <button class="btn btn-gold btn-sm" onclick="updateServicePrice(${idx})">સેવ</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteService(${idx})">ડીલીટ</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function updateServicePrice(idx) {
+      const list = getStore("gl_services", DEFAULT_SERVICES);
+      const val = Number(document.getElementById(`price_${idx}`).value);
+      if (val > 0) {
+        list[idx].price = val;
+        setStore("gl_services", list);
+        alert("✅ ભાવ અપડેટ થઈ ગયો છે!");
+      }
+    }
+
+    function deleteService(idx) {
+      if (!confirm("શું તમે આ સર્વિસ કાઢી નાખવા માંગો છો?")) return;
+      const list = getStore("gl_services", DEFAULT_SERVICES);
+      list.splice(idx, 1);
+      setStore("gl_services", list);
+      renderAdminServices();
+    }
+
+    document.getElementById("addServiceForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const list = getStore("gl_services", DEFAULT_SERVICES);
+      list.push({
+        id: Date.now(),
+        name: document.getElementById("srvName").value.trim(),
+        category: document.getElementById("srvCat").value,
+        price: Number(document.getElementById("srvPrice").value),
+        desc: document.getElementById("srvDesc").value.trim() || "બેસ્ટ સર્વિસ અને ફિનિશિંગ."
+      });
+      setStore("gl_services", list);
+      this.reset();
+      renderAdminServices();
+      alert("✅ નવી સર્વિસ ઉમેરાઈ ગઈ!");
+    });
+
+    document.getElementById("addPhotoForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const list = getStore("gl_gallery", DEFAULT_GALLERY);
+      list.unshift({
+        id: Date.now(),
+        title: document.getElementById("photoTitle").value.trim(),
+        url: document.getElementById("photoUrl").value.trim(),
+        type: "photo"
+      });
+      setStore("gl_gallery", list);
+      this.reset();
+      alert("✅ ફોટો ગેલેરીમાં ઉમેરાઈ ગયો!");
+    });
+
+    document.getElementById("addOfferForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const list = getStore("gl_offers", DEFAULT_OFFERS);
+      list.unshift({
+        id: Date.now(),
+        title: document.getElementById("offerTitle").value.trim(),
+        price: document.getElementById("offerPrice").value.trim(),
+        desc: document.getElementById("offerDesc").value.trim(),
+        tag: "નવી ઓફર"
+      });
+      setStore("gl_offers", list);
+      this.reset();
+      alert("✅ નવી ઓફર લાઈવ થઈ ગઈ!");
+    });
+
+    function renderAdminCustomers() {
+      const list = getStore("gl_customers", DEFAULT_CUSTOMERS);
+      document.getElementById("adminCustomersBody").innerHTML = list.map(c => {
+        const d = daysSince(c.lastVisit);
+        const isDue = d >= 25;
+        const msg = `નમસ્તે ${c.name}, Good Luck The Salon (સરગાસણ) માંથી કલ્પેશભાઈ. તમારી છેલ્લી વિઝિટને ${d} દિવસ થઈ ગયા છે. વાળ કે દાઢી કપાવવાનો સમય થઈ ગયો છે, તો આજે જ પધારો!`;
+        return `
+          <tr>
+            <td><strong>${c.name}</strong></td>
+            <td>${c.phone}</td>
+            <td>${c.service || "-"}</td>
+            <td><span class="${isDue ? 'badge-due' : 'badge-ok'}">${d} દિવસ ${isDue ? '(Due)' : ''}</span></td>
+            <td><a class="btn btn-whatsapp btn-sm" target="_blank" href="https://wa.me/91${c.phone}?text=${encodeURIComponent(msg)}">💬 રિમાઇન્ડર</a></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function exportCustomersCSV() {
+      const list = getStore("gl_customers", DEFAULT_CUSTOMERS);
+      let csv = "Name,Phone,Service,LastVisit\n";
+      list.forEach(c => { csv += `"${c.name}","${c.phone}","${c.service}","${c.lastVisit}"\n`; });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "goodluck_salon_customers.csv";
+      a.click();
+    }
+  </script>
+</body>
+</html>
