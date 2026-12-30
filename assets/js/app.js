@@ -1,5 +1,5 @@
 /* =========================================================
-   Good Luck The Salon - Dynamic Engine (Fixed Contrast)
+   Good Luck The Salon - Dynamic Engine (v3 Exact Rates)
    ========================================================= */
 
 function getStore(key, fallback) {
@@ -15,11 +15,15 @@ function setStore(key, data) {
   localStorage.setItem(key, JSON.stringify(data));
 }
 
+// વર્ઝન v3 ચેક: જેથી બ્રાઉઝરમાં જૂના ખોટા ભાવ ન દેખાય અને ફોટાના નવા ભાવ જ દેખાય
 function initData() {
-  if (!localStorage.getItem("gl_services")) setStore("gl_services", DEFAULT_SERVICES);
-  if (!localStorage.getItem("gl_offers")) setStore("gl_offers", DEFAULT_OFFERS);
-  if (!localStorage.getItem("gl_gallery")) setStore("gl_gallery", DEFAULT_GALLERY);
-  if (!localStorage.getItem("gl_customers")) setStore("gl_customers", DEFAULT_CUSTOMERS);
+  if (localStorage.getItem("gl_data_version") !== "v3_exact_photo") {
+    setStore("gl_services", DEFAULT_SERVICES);
+    setStore("gl_offers", DEFAULT_OFFERS);
+    setStore("gl_gallery", DEFAULT_GALLERY);
+    if (!localStorage.getItem("gl_customers")) setStore("gl_customers", DEFAULT_CUSTOMERS);
+    localStorage.setItem("gl_data_version", "v3_exact_photo");
+  }
 }
 
 function waLink(message) {
@@ -33,7 +37,6 @@ function daysSince(dateStr) {
   return isNaN(diff) ? 0 : Math.max(0, diff);
 }
 
-// Mobile Menu Toggle
 function setupMobileMenu() {
   const btn = document.getElementById("menuToggle");
   const nav = document.getElementById("navLinks");
@@ -42,49 +45,50 @@ function setupMobileMenu() {
   }
 }
 
-// Render Offers (Dark Crisp Text)
 function renderOffers(targetId) {
   const el = document.getElementById(targetId);
   if (!el) return;
   const offers = getStore("gl_offers", DEFAULT_OFFERS);
-  el.innerHTML = offers.map(o => `
-    <div class="card">
+  el.innerHTML = offers.map((o, i) => `
+    <div class="card offer-card ${i % 2 === 0 ? 'offer-blue' : 'offer-amber'}">
       <span class="service-cat">${o.tag || "ઓફર"}</span>
-      <h3 style="color:#0F172A;margin-bottom:6px;font-weight:700;">${o.title}</h3>
-      <p style="color:#334155;font-size:0.93rem;margin-bottom:14px;">${o.desc}</p>
+      <h3>${o.title}</h3>
+      <p style="color:#334155;font-size:0.94rem;margin-bottom:16px;">${o.desc}</p>
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <span class="service-price">${o.price}</span>
-        <a class="btn btn-whatsapp btn-sm" target="_blank" href="${waLink(`નમસ્તે કલ્પેશભાઈ, મને '${o.title} (${o.price})' ઓફર બુક કરવી છે.`)}">બુક કરો</a>
+        <a class="btn btn-whatsapp btn-sm" target="_blank" href="${waLink(`નમસ્તે કલ્પેશભાઈ, મને '${o.title} (${o.price})' બુક કરવું છે.`)}">બુક કરો</a>
       </div>
     </div>
   `).join("");
 }
 
-// Render Services (Dark Crisp Text)
 function renderServices(targetId, limit = 0) {
   const el = document.getElementById(targetId);
   if (!el) return;
   let services = getStore("gl_services", DEFAULT_SERVICES);
   if (limit > 0) services = services.slice(0, limit);
 
-  el.innerHTML = services.map(s => `
-    <div class="card service-card">
-      <div>
-        <div class="service-top">
-          <div>
-            <span class="service-cat">${s.category}</span>
-            <h3 style="color:#0F172A;font-size:1.06rem;font-weight:700;">${s.name}</h3>
+  el.innerHTML = services.map(s => {
+    const priceLabel = s.displayPrice ? s.displayPrice : `₹${s.price}/-`;
+    const themeClass = s.theme || "cat-hair";
+    return `
+      <div class="card service-card ${themeClass}">
+        <div>
+          <div class="service-top">
+            <div>
+              <span class="service-cat">${s.category}</span>
+              <h3>${s.name}</h3>
+            </div>
+            <span class="service-price">${priceLabel}</span>
           </div>
-          <span class="service-price">₹${s.price}</span>
+          <p style="color:#475569;font-size:0.88rem;margin-top:8px;">${s.desc}</p>
         </div>
-        <p style="color:#475569;font-size:0.89rem;margin-top:8px;">${s.desc}</p>
+        <a class="btn btn-outline btn-sm" target="_blank" href="${waLink(`નમસ્તે કલ્પેશભાઈ, મારે '${s.name} (${priceLabel})' માટે એપોઈન્ટમેન્ટ જોઈએ છે.`)}">WhatsApp બુકિંગ →</a>
       </div>
-      <a class="btn btn-outline btn-sm" target="_blank" href="${waLink(`નમસ્તે કલ્પેશભાઈ, મારે '${s.name} (₹${s.price})' માટે એપોઈન્ટમેન્ટ જોઈએ છે.`)}">WhatsApp બુકિંગ →</a>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
-// Render Gallery
 function renderGallery(targetId, limit = 0) {
   const el = document.getElementById(targetId);
   if (!el) return;
