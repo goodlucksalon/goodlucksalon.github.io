@@ -1,5 +1,5 @@
 /* =========================================================
-   Good Luck The Salon - Updated Services from Price List Photo
+   Good Luck The Salon - EXACT Price List from Photo
    Owner: Kalpeshbhai Nai | Sargasan, Gandhinagar
    ========================================================= */
 
@@ -18,26 +18,28 @@ const SALON_INFO = {
   adminPin: "1234"
 };
 
+// ફોટામાં લખેલા એક્ઝેક્ટ ભાવ (displayPrice = ફોટા મુજબનું લખાણ)
 const DEFAULT_SERVICES = [
-  { id: 1, name: "✂️ હેર કટીંગ (Hair Cutting Only)", category: "Haircut", price: 120, desc: "લેટેસ્ટ ફેડ, અંડરકટ, ક્લાસિક અને ટ્રેન્ડી હેર કટ." },
-  { id: 2, name: "🪒 સેવિંગ (Shaving Only)", category: "Shaving", price: 60, desc: "પ્રોપર શેપ, ફોમ શેવ અને આફ્ટર શેવ કેર." },
-  { id: 3, name: "✂️🪒 હેર કટીંગ અને સેવિંગ (Combo)", category: "Combo", price: 180, desc: "સૌથી વધુ પસંદ કરાતો હેરકટ અને સેવિંગ કોમ્બો." },
-  { id: 4, name: "🎨 હેર કલર નિશા (Hair Colour Nisha)", category: "Hair Colour", price: 150, desc: "નેચરલ બ્લેક અને શાઇની નિશા હેર કલર." },
-  { id: 5, name: "🎨 ગાર્નીયર કલર (Garnier Colour)", category: "Hair Colour", price: 250, desc: "લાંબા સમય સુધી ટકતો બ્રાન્ડેડ ગાર્નીયર હેર કલર." },
-  { id: 6, name: "🍊 ફ્રુટ કલર (Fruit Colour)", category: "Hair Colour", price: 200, desc: "એમોનિયા ફ્રી સોફ્ટ ફ્રુટ હેર કલર." },
-  { id: 7, name: "✨ પ્રોફેશનલ કલર (Professional Colour)", category: "Hair Colour", price: 350, desc: "સલૂન ગ્રેડ પ્રીમિયમ પ્રોફેશનલ હેર કલર." },
-  { id: 8, name: "💎 લોરીએલ કલર (Loreal Colour)", category: "Hair Colour", price: 400, desc: "ઓરિજિનલ L'Oréal પ્રીમિયમ હેર કલર ટ્રીટમેન્ટ." },
-  { id: 9, name: "🧔 સેવિંગ હેર કલર (Shaving Hair Colour)", category: "Hair Colour", price: 150, desc: "દાઢી અને મૂછ માટે ખાસ નેચરલ કલર." },
-  { id: 10, name: "💆 હેડ મસાજ (Head Massage)", category: "Massage", price: 150, desc: "થાક અને તણાવ દૂર કરતો રિલેક્સિંગ ઓઈલ મસાજ." },
-  { id: 11, name: "☀️ ડેટીંગ / ડી-ટેન (Detanning)", category: "Skin Care", price: 350, desc: "તડકાથી પડેલી કાળાશ દૂર કરી ચહેરો ફ્રેશ બનાવે." },
-  { id: 12, name: "🧴 ક્લીનઅપ (Cleanup)", category: "Skin Care", price: 700, desc: "ડીપ ક્લીનિંગ અને નેચરલ ગ્લો માટે." },
-  { id: 13, name: "✨ ફેશીયલ (Facial - ₹1000 થી ચાલુ)", category: "Facial", price: 1000, desc: "લગ્ન અને ખાસ પ્રસંગ માટે પ્રીમિયમ ફેશિયલ પેકેજ." },
-  { id: 14, name: "🌿 હેર સ્પા (Hair Spa - ₹500 થી ₹700)", category: "Hair Spa", price: 500, desc: "વાળને મજબૂત, સોફ્ટ અને શાઇની બનાવવા માટે હેર સ્પા." }
+  { id: 1,  name: "✂️ હેર કટીંગ (Hair Cutting Only)",           category: "Haircut",     price: 120,  displayPrice: "₹120/-",           theme: "cat-hair",    desc: "લેટેસ્ટ ફેડ, અંડરકટ અને ક્લાસિક હેર કટીંગ." },
+  { id: 2,  name: "🪒 સેવિંગ (Shaving Only)",                   category: "Shaving",     price: 60,   displayPrice: "₹60/-",            theme: "cat-hair",    desc: "પ્રોપર શેપ, ફોમ શેવ અને આફ્ટર શેવ કેર." },
+  { id: 3,  name: "✂️🪒 હેર કટીંગ અને સેવિંગ",                 category: "Combo",       price: 180,  displayPrice: "₹180/-",           theme: "cat-hair",    desc: "હેર કટીંગ + સેવિંગ બંને સાથે (કોમ્બો)." },
+  { id: 4,  name: "🎨 હેર કલર નિશા (Hair Colour Nisha)",       category: "Hair Colour", price: 150,  displayPrice: "₹150/-",           theme: "cat-colour",  desc: "નેચરલ બ્લેક અને શાઇની નિશા હેર કલર." },
+  { id: 5,  name: "🎨 ગાર્નીયર કલર (Garnier Colour)",           category: "Hair Colour", price: 250,  displayPrice: "₹250/-",           theme: "cat-colour",  desc: "લાંબા સમય સુધી ટકતો ગાર્નીયર હેર કલર." },
+  { id: 6,  name: "🍊 ફ્રુટ કલર (Fruit Colour)",                 category: "Hair Colour", price: 200,  displayPrice: "₹200/-",           theme: "cat-colour",  desc: "સોફ્ટ અને નેચરલ ફ્રુટ હેર કલર." },
+  { id: 7,  name: "✨ પ્રોફેશનલ કલર (Professional Colour)",      category: "Hair Colour", price: 350,  displayPrice: "₹350/-",           theme: "cat-colour",  desc: "સલૂન ગ્રેડ પ્રીમિયમ પ્રોફેશનલ કલર." },
+  { id: 8,  name: "💎 લોરીએલ કલર (Loreal Colour)",              category: "Hair Colour", price: 400,  displayPrice: "₹400/-",           theme: "cat-colour",  desc: "ઓરિજિનલ L'Oréal પ્રીમિયમ હેર કલર." },
+  { id: 9,  name: "🧔 સેવિંગ હેર કલર (Shaving Hair Colour)",    category: "Hair Colour", price: 150,  displayPrice: "₹150/-",           theme: "cat-colour",  desc: "દાઢી અને મૂછ માટે ખાસ નેચરલ કલર." },
+  { id: 10, name: "💆 હેડ મસાજ (Head Massage)",                 category: "Massage",     price: 150,  displayPrice: "₹150/-",           theme: "cat-massage", desc: "થાક દૂર કરતો રિલેક્સિંગ હેડ મસાજ." },
+  { id: 11, name: "☀️ ડેટીંગ (Detanning)",                      category: "Skin Care",   price: 350,  displayPrice: "₹350/-",           theme: "cat-skin",    desc: "તડકાથી પડેલી કાળાશ દૂર કરી ચહેરો ફ્રેશ બનાવે." },
+  { id: 12, name: "🧴 ક્લીનઅપ (Cleanup)",                       category: "Skin Care",   price: 700,  displayPrice: "₹700/-",           theme: "cat-skin",    desc: "ડીપ ક્લીનિંગ અને નેચરલ ગ્લો માટે." },
+  { id: 13, name: "✨ ફેશીયલ (Facial)",                          category: "Facial",      price: 1000, displayPrice: "₹1000/- થી ચાલુ", theme: "cat-skin",    desc: "લગ્ન અને ખાસ પ્રસંગ માટે પ્રીમિયમ ફેશિયલ." },
+  { id: 14, name: "🌿 હેર સ્પા (Hair Spa)",                      category: "Hair Spa",    price: 500,  displayPrice: "₹500/- થી ₹700/-", theme: "cat-spa",     desc: "વાળને મજબૂત, સોફ્ટ અને શાઇની બનાવવા માટે." }
 ];
 
+// ફોટાના ભાવ મુજબ જ ઓફર્સ (₹120 + ₹60 = ₹180 | ₹120 + ₹150 = ₹270)
 const DEFAULT_OFFERS = [
-  { id: 1, title: "હેર કટીંગ + સેવિંગ કોમ્બો", desc: "પ્રોપર હેરકટ અને ક્લીન સેવિંગ / દાઢી સેટિંગ", price: "₹180", tag: "બેસ્ટ કોમ્બો" },
-  { id: 2, title: "હેર કટીંગ + હેડ મસાજ", desc: "લેટેસ્ટ હેરકટ સાથે રિલેક્સિંગ ઓઈલ મસાજ", price: "₹270", tag: "લોકપ્રિય" }
+  { id: 1, title: "હેર કટીંગ અને સેવિંગ", desc: "હેર કટીંગ (₹120/-) + સેવિંગ (₹60/-)", price: "₹180/-", tag: "બેસ્ટ કોમ્બો" },
+  { id: 2, title: "હેર કટીંગ અને હેડ મસાજ", desc: "હેર કટીંગ (₹120/-) + હેડ મસાજ (₹150/-)", price: "₹270/-", tag: "રિલેક્સ પેક" }
 ];
 
 const DEFAULT_GALLERY = [
