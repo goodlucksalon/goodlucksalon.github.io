@@ -12,7 +12,7 @@ const SALON_INFO = {
   hours: "સવારે 8:30 થી રાત્રે 10:00 સુધી (દરરોજ ખુલ્લું)",
   rating: "5.0",
   reviewUrl: "https://www.google.com/search?q=Good+Luck+The+Salon+Sargasan+Gandhinagar",
-  instagramUrl: "https://www.instagram.com/goodluckthesalongandhinagar/",
+  instagramUrl: "https://www.instagram.com/goodlucksalon.gandhinagar/",
   facebookUrl: "https://www.facebook.com/",
   youtubeUrl: "https://www.youtube.com/",
   adminPin: "1234"
